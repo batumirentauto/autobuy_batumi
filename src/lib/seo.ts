@@ -98,9 +98,15 @@ const HOME_SEO: Record<
   },
 }
 
+export function getOgImageUrl(lang: Lang, slug?: LandingSlug): string {
+  const name = slug ? `${slug}-${lang}.png` : `home-${lang}.png`
+  return `${SITE_URL}/og/${name}`
+}
+
 export function getHomeMetadata(lang: Lang): Metadata {
   const seo = HOME_SEO[lang]
   const canonical = getLocalizedUrl(lang)
+  const ogImage = getOgImageUrl(lang)
   const alternateLocales = (['ru', 'ka', 'en'] as Lang[])
     .filter((l) => l !== lang)
     .map((l) => OG_LOCALES[l])
@@ -122,11 +128,21 @@ export function getHomeMetadata(lang: Lang): Metadata {
       locale: OG_LOCALES[lang],
       alternateLocale: alternateLocales,
       type: 'website',
+      images: [
+        {
+          url: ogImage,
+          width: 1200,
+          height: 630,
+          alt: seo.ogTitle,
+          type: 'image/png',
+        },
+      ],
     },
     twitter: {
       card: 'summary_large_image',
       title: seo.ogTitle,
       description: seo.ogDescription,
+      images: [ogImage],
     },
   }
 }
@@ -134,6 +150,7 @@ export function getHomeMetadata(lang: Lang): Metadata {
 export function getLandingMetadata(lang: Lang, slug: LandingSlug): Metadata {
   const page = landingPagesData[slug].translations[lang]
   const canonical = getLocalizedUrl(lang, slug)
+  const ogImage = getOgImageUrl(lang, slug)
   const alternateLocales = (['ru', 'ka', 'en'] as Lang[])
     .filter((l) => l !== lang)
     .map((l) => OG_LOCALES[l])
@@ -155,11 +172,21 @@ export function getLandingMetadata(lang: Lang, slug: LandingSlug): Metadata {
       locale: OG_LOCALES[lang],
       alternateLocale: alternateLocales,
       type: 'website',
+      images: [
+        {
+          url: ogImage,
+          width: 1200,
+          height: 630,
+          alt: page.seo.title,
+          type: 'image/png',
+        },
+      ],
     },
     twitter: {
       card: 'summary_large_image',
       title: page.seo.title,
       description: page.seo.description,
+      images: [ogImage],
     },
   }
 }
@@ -177,6 +204,8 @@ export function getHomeStructuredData(lang: Lang) {
         '@id': `${SITE_URL}/#organization`,
         name: 'SellPoint Batumi',
         url,
+        logo: `${SITE_URL}/icon.png`,
+        image: getOgImageUrl(lang),
         description: seo.description,
         telephone: '+995 558 140 677',
         priceRange: '$$$$',
