@@ -4,11 +4,15 @@ import React, { useState } from 'react'
 import { MessageSquare, Send, ShieldCheck, Zap } from 'lucide-react'
 import { useLanguage } from '@/context/LanguageContext'
 
-export const HeroQuiz: React.FC = () => {
+export const HeroQuiz: React.FC<{
+  defaultCondition?: 'good' | 'needs_repair' | 'accident' | 'pledged'
+}> = ({ defaultCondition = 'good' }) => {
   const { t } = useLanguage()
   const [model, setModel] = useState('')
   const [year, setYear] = useState('2018')
-  const [conditionKey, setConditionKey] = useState<'good' | 'needs_repair' | 'accident' | 'pledged'>('good')
+  const [conditionKey, setConditionKey] = useState<
+    'good' | 'needs_repair' | 'accident' | 'pledged'
+  >(defaultCondition)
   const [desiredPrice, setDesiredPrice] = useState('')
 
   const wa = process.env.NEXT_PUBLIC_WHATSAPP || '995558140677'

@@ -1,44 +1,40 @@
 'use client'
 
-import React, { createContext, useContext, useState, useEffect } from 'react'
+import React, { createContext, useContext, useEffect } from 'react'
+import { useRouter } from 'next/navigation'
 import { Lang, TranslationDict, translations } from '@/translations'
+import { getLocalizedPath } from '@/lib/seo'
 
 interface LanguageContextType {
   lang: Lang
+  currentSlug?: string
   setLang: (lang: Lang) => void
   t: TranslationDict
 }
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined)
 
-export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [lang, setLangState] = useState<Lang>('ru')
+export const LanguageProvider: React.FC<{
+  initialLang?: Lang
+  currentSlug?: string
+  children: React.ReactNode
+}> = ({ initialLang = 'ru', currentSlug, children }) => {
+  const router = useRouter()
+  const lang = initialLang
 
   useEffect(() => {
-    const saved = localStorage.getItem('sellpoint_lang') as Lang
-    if (saved && (saved === 'ru' || saved === 'ka' || saved === 'en')) {
-      setLangState(saved)
-    } else {
-      // detect browser language
-      const navLang = navigator.language.toLowerCase()
-      if (navLang.startsWith('ka')) {
-        setLangState('ka')
-      } else if (navLang.startsWith('en')) {
-        setLangState('en')
-      }
-    }
-  }, [])
+    document.documentElement.lang = lang
+  }, [lang])
 
   const setLang = (newLang: Lang) => {
-    setLangState(newLang)
-    localStorage.setItem('sellpoint_lang', newLang)
-    document.documentElement.lang = newLang
+    if (newLang === lang) return
+    router.push(getLocalizedPath(newLang, currentSlug))
   }
 
   const t = translations[lang]
 
   return (
-    <LanguageContext.Provider value={{ lang, setLang, t }}>
+    <LanguageContext.Provider value={{ lang, currentSlug, setLang, t }}>
       {children}
     </LanguageContext.Provider>
   )

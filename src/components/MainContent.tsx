@@ -1,12 +1,15 @@
 'use client'
 
 import React from 'react'
+import Link from 'next/link'
 import { Header } from '@/components/Header'
 import { HeroQuiz } from '@/components/HeroQuiz'
 import { FAQAccordion } from '@/components/FAQAccordion'
 import { Footer } from '@/components/Footer'
 import { FloatingBar } from '@/components/FloatingBar'
 import { useLanguage } from '@/context/LanguageContext'
+import { getLocalizedPath } from '@/lib/seo'
+import { LandingSlug } from '@/translations/landingPages'
 import { 
   CheckCircle2, 
   Banknote, 
@@ -20,8 +23,16 @@ import {
 } from 'lucide-react'
 
 export const MainContent: React.FC = () => {
-  const { t } = useLanguage()
+  const { lang, t } = useLanguage()
   const wa = process.env.NEXT_PUBLIC_WHATSAPP || '995558140677'
+  const cardSlugs: Array<LandingSlug | undefined> = [
+    'vykup-gibridov',
+    'vykup-kreditnyh-avto',
+    'vykup-bityh-avto',
+    'vykup-bityh-avto',
+    'vykup-inostrannyh-nomerov',
+    'srochnaya-prodazha-avto',
+  ]
 
   return (
     <>
@@ -403,21 +414,31 @@ export const MainContent: React.FC = () => {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {t.carTypes.items.map((car, idx) => (
-                <div key={idx} className="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 hover:border-slate-700 transition-all flex flex-col justify-between">
-                  <div>
-                    <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-800 text-amber-400 border border-slate-700">
-                      {car.badge}
-                    </span>
-                    <h3 className="text-base font-bold text-white mt-3 mb-2">{car.title}</h3>
-                    <p className="text-xs text-slate-400 leading-relaxed">{car.desc}</p>
-                  </div>
-                  <div className="pt-4 mt-4 border-t border-slate-800/60 flex items-center justify-between text-xs text-slate-400">
-                    <span>{t.carTypes.sameDayPayout}</span>
-                    <ArrowRight className="w-4 h-4 text-amber-400" />
-                  </div>
-                </div>
-              ))}
+              {t.carTypes.items.map((car, idx) => {
+                const targetSlug = cardSlugs[idx]
+                const href = getLocalizedPath(lang, targetSlug)
+                return (
+                  <Link
+                    key={idx}
+                    href={href}
+                    className="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 hover:border-amber-500/40 transition-all flex flex-col justify-between group"
+                  >
+                    <div>
+                      <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-800 text-amber-400 border border-slate-700">
+                        {car.badge}
+                      </span>
+                      <h3 className="text-base font-bold text-white mt-3 mb-2 group-hover:text-amber-400 transition-colors">
+                        {car.title}
+                      </h3>
+                      <p className="text-xs text-slate-400 leading-relaxed">{car.desc}</p>
+                    </div>
+                    <div className="pt-4 mt-4 border-t border-slate-800/60 flex items-center justify-between text-xs text-slate-400">
+                      <span>{t.carTypes.sameDayPayout}</span>
+                      <ArrowRight className="w-4 h-4 text-amber-400 group-hover:translate-x-1 transition-transform" />
+                    </div>
+                  </Link>
+                )
+              })}
             </div>
           </div>
         </section>

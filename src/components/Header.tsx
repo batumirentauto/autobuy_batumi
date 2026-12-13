@@ -1,12 +1,14 @@
 'use client'
 
 import React from 'react'
+import Link from 'next/link'
 import { MapPin, Phone, MessageSquare, Send } from 'lucide-react'
 import { useLanguage } from '@/context/LanguageContext'
+import { getLocalizedPath } from '@/lib/seo'
 import { LanguageSwitcher } from './LanguageSwitcher'
 
 export const Header: React.FC = () => {
-  const { t } = useLanguage()
+  const { lang, t } = useLanguage()
   const phone = process.env.NEXT_PUBLIC_PHONE || '+995 558 140 677'
   const wa = process.env.NEXT_PUBLIC_WHATSAPP || '995558140677'
   const tg = process.env.NEXT_PUBLIC_TELEGRAM || 'ppl93'
@@ -17,11 +19,11 @@ export const Header: React.FC = () => {
         <div className="flex items-center justify-between h-16 sm:h-20 gap-2">
           {/* Logo & Descriptor */}
           <div className="flex flex-col shrink-0">
-            <a href="/" className="flex items-center gap-1.5 group">
+            <Link href={getLocalizedPath(lang)} className="flex items-center gap-1.5 group">
               <span className="text-lg sm:text-2xl font-black tracking-tight text-white group-hover:text-amber-400 transition-colors">
                 SellPoint<span className="text-amber-500"> BATUMI</span>
               </span>
-            </a>
+            </Link>
             <span className="text-[11px] text-slate-400 font-medium hidden md:block">
               {t.header.descriptor}
             </span>

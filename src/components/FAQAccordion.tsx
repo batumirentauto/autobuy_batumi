@@ -4,13 +4,16 @@ import React, { useState } from 'react'
 import { ChevronDown } from 'lucide-react'
 import { useLanguage } from '@/context/LanguageContext'
 
-export const FAQAccordion: React.FC = () => {
+export const FAQAccordion: React.FC<{
+  items?: Array<{ q: string; a: string }>
+}> = ({ items }) => {
   const { t } = useLanguage()
   const [openIndex, setOpenIndex] = useState<number | null>(0)
+  const list = items ?? t.faq.questions
 
   return (
     <div className="space-y-3 max-w-4xl mx-auto">
-      {t.faq.questions.map((item, idx) => {
+      {list.map((item, idx) => {
         const isOpen = openIndex === idx
         return (
           <div
