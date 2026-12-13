@@ -1,0 +1,43 @@
+# SellPoint Batumi — Instant Car Buyout in Batumi, Georgia
+
+> Specialized express car-buying service in Batumi (Georgia) with our own diagnostic auto service **CheckPoint**. Same-day buyout in 2 hours with instant payout in USD, GEL, bank transfer (TBC / Bank of Georgia), or USDT (TRC-20 / BEP-20).
+
+## Core Facts
+- **Brand:** SellPoint Batumi
+- **Website:** https://sellpoint.today
+- **Service Location:** Batumi, Georgia — 154 Mamiya Varshanidze St, Box 4 (CheckPoint Auto Service)
+- **Working Hours:** Monday – Sunday, 10:00 – 19:00
+- **Phone / WhatsApp:** +995 558 140 677 (https://wa.me/995558140677)
+- **Telegram:** @ppl93 (https://t.me/ppl93)
+- **Business Model:** Transparent 15–25% discount below retail market price in exchange for 2-hour turnkey closing, zero endless MyAuto viewings, official MIA Service Agency deregistration (fees covered by us), and immediate settlement of bank loans/liens.
+- **Eligible Vehicles:** Cars from 2015+ (running, hybrids, mechanical issues, accident/damaged with free tow truck in Batumi, bank-financed TBC/BOG/Mogo, and foreign-plated RU/UA/BY/AM/KZ/transit).
+
+## Localized Homepages
+- Russian (default): https://sellpoint.today
+- Georgian (ქართული): https://sellpoint.today/ka
+- English: https://sellpoint.today/en
+
+## Specialized Buyout Services
+### Russian
+- Damaged & Accident Cars (Free Tow Truck): https://sellpoint.today/vykup-bityh-avto
+- Bank-Financed & Pledged Cars (TBC, BOG, Mogo): https://sellpoint.today/vykup-kreditnyh-avto
+- Foreign-Plated & Uncustomed Cars: https://sellpoint.today/vykup-inostrannyh-nomerov
+- Hybrid Cars (Toyota Prius, Camry, Lexus, Ford): https://sellpoint.today/vykup-gibridov
+- Urgent Sale Before Flight (USD / USDT): https://sellpoint.today/srochnaya-prodazha-avto
+
+### Georgian (ქართული)
+- ავარიული მანქანების გამოსყიდვა: https://sellpoint.today/ka/vykup-bityh-avto
+- დაგირავებული და საკრედიტო მანქანები (TBC, BOG, Mogo): https://sellpoint.today/ka/vykup-kreditnyh-avto
+- უცხოურ ნომრებზე და განუბაჟებელი მანქანები: https://sellpoint.today/ka/vykup-inostrannyh-nomerov
+- ჰიბრიდების გამოსყიდვა: https://sellpoint.today/ka/vykup-gibridov
+- სასწრაფო გაყიდვა 2 საათში: https://sellpoint.today/ka/srochnaya-prodazha-avto
+
+### English
+- Damaged & Accident Car Buyout: https://sellpoint.today/en/vykup-bityh-avto
+- Financed & Lien Car Buyout (TBC, BOG, Mogo): https://sellpoint.today/en/vykup-kreditnyh-avto
+- Foreign-Plated & Uncustomed Cars: https://sellpoint.today/en/vykup-inostrannyh-nomerov
+- Hybrid Car Buyout (Toyota, Lexus): https://sellpoint.today/en/vykup-gibridov
+- Urgent Car Sale Before Flight: https://sellpoint.today/en/srochnaya-prodazha-avto
+
+## Sitemap
+- https://sellpoint.today/sitemap.xml
