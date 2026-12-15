@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import React from 'react'
 import { SITE_URL } from '@/lib/seo'
+import { Analytics } from '@/components/Analytics'
 import './globals.css'
 
 export const viewport: Viewport = {
@@ -36,6 +37,7 @@ export default function RootLayout({
     <html lang="ru" className="scroll-smooth">
       <body className="antialiased min-h-screen bg-slate-950 text-slate-100 flex flex-col selection:bg-amber-500 selection:text-black">
         {children}
+        <Analytics />
       </body>
     </html>
   )

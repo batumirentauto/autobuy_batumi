@@ -3,6 +3,7 @@
 import React, { useState } from 'react'
 import { MessageSquare, Send, ShieldCheck, Zap } from 'lucide-react'
 import { useLanguage } from '@/context/LanguageContext'
+import { trackEvent } from '@/lib/analytics'
 
 export const HeroQuiz: React.FC<{
   defaultCondition?: 'good' | 'needs_repair' | 'accident' | 'pledged'
@@ -45,7 +46,15 @@ ${desiredPrice ? `Price: $${desiredPrice}` : ''}`
         {t.quiz.desc}
       </p>
 
-      <form onSubmit={(e) => { e.preventDefault(); window.open(waUrl, '_blank') }} className="space-y-4">
+      <form
+        onSubmit={(e) => {
+          e.preventDefault()
+          trackEvent('quiz_submit', { messenger: 'whatsapp', condition: conditionKey, year })
+          trackEvent('click_whatsapp')
+          window.open(waUrl, '_blank')
+        }}
+        className="space-y-4"
+      >
         {/* Model */}
         <div>
           <label className="block text-xs font-medium text-slate-300 mb-1.5">
@@ -130,6 +139,7 @@ ${desiredPrice ? `Price: $${desiredPrice}` : ''}`
             href={waUrl}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackEvent('quiz_submit', { messenger: 'whatsapp', condition: conditionKey, year })}
             className="w-full flex items-center justify-center gap-2 py-3.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition-all shadow-lg shadow-emerald-500/20 cursor-pointer"
           >
             <MessageSquare className="w-4 h-4 fill-current" />
@@ -140,6 +150,7 @@ ${desiredPrice ? `Price: $${desiredPrice}` : ''}`
             href={tgUrl}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => trackEvent('quiz_submit', { messenger: 'telegram', condition: conditionKey, year })}
             className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-400 text-xs font-semibold border border-slate-700 transition-all cursor-pointer"
           >
             <Send className="w-3.5 h-3.5" />
